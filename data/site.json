@@ -1,0 +1,84 @@
+{
+  "colours": [
+    {
+      "id": "acbe1002",
+      "name": "Beige",
+      "code": "ACBE1002",
+      "hex": "#d8c3a0"
+    },
+    {
+      "id": "accm1003",
+      "name": "Champignon",
+      "code": "ACCM1003",
+      "hex": "#c4a27a"
+    },
+    {
+      "id": "acch1004",
+      "name": "Chocolate",
+      "code": "ACCH1004",
+      "hex": "#6a3720"
+    },
+    {
+      "id": "accc1005",
+      "name": "Charcoal",
+      "code": "ACCC1005",
+      "hex": "#5b5b5d"
+    },
+    {
+      "id": "acby1008",
+      "name": "Bright Yellow",
+      "code": "ACBY1008",
+      "hex": "#f1bd12"
+    },
+    {
+      "id": "acrr1009",
+      "name": "Rust Red",
+      "code": "ACRR1009",
+      "hex": "#c8381c"
+    },
+    {
+      "id": "acbu1011",
+      "name": "Burgundy",
+      "code": "ACBU1011",
+      "hex": "#8c1f38"
+    },
+    {
+      "id": "acfg1012",
+      "name": "Forest Green",
+      "code": "ACFG1012",
+      "hex": "#265a2b"
+    },
+    {
+      "id": "acmb1014",
+      "name": "Marine Blue",
+      "code": "ACMB1014",
+      "hex": "#1f4f9c"
+    },
+    {
+      "id": "aclg1015",
+      "name": "Lagoon",
+      "code": "ACLG1015",
+      "hex": "#4cd0d8"
+    }
+  ],
+  "products": [
+    {
+      "id": "5mm",
+      "size": "5MM",
+      "name": "Acrylic Rope",
+      "image": "/images/rope-5mm.jpg"
+    },
+    {
+      "id": "7mm",
+      "size": "7MM",
+      "name": "Acrylic Rope",
+      "image": "/images/rope-7mm.jpg"
+    }
+  ],
+  "contact": {
+    "phone": "+91 8800664125",
+    "whatsapp": "",
+    "email": "info@acrycord.com",
+    "address": "Acrycord Pvt Ltd, Plot No - 38/203, GF, Village Saffipur, Ranhola, Main Najafgarh Road, New Delhi - 110041"
+  }
+}

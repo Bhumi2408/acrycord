@@ -3,6 +3,8 @@ const nextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: true,
+    // admin product image uploads (4 MB max + form overhead)
+    serverActions: { bodySizeLimit: "5mb" },
   },
   cacheComponents: true,
   partialPrefetching: true,

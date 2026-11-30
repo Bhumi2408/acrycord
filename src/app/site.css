@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: var(--font-dm-serif), Georgia, serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+
+  /* Surfaces — matched to the background artwork */
+  --color-cream: #fbf2e9;
+  --color-cream-light: #fdf5ee;
+  --color-beige: #f1e4d3;
+
+  /* Text + brand */
+  --color-ink: #1f1f1c;
+  /* Charcoal from the logo wordmark / grey artwork */
+  --color-brand: #55565b;
+  --color-brand-dark: #3d3e42;
+  --color-gold: #dcc58c;
+  --color-logo-grey: #8d8d8d;
+
+  /* Logo strand colours */
+  --color-strand-yellow: #f5cf1c;
+  --color-strand-orange: #f28c22;
+  --color-strand-pink: #e4157d;
+  --color-strand-purple: #8b4c9e;
+  --color-strand-blue: #1e98d5;
+  --color-strand-green: #3aa84a;
+  --color-strand-lime: #9cc43b;
+}
+
+:root {
+  --strands: linear-gradient(
+    90deg,
+    var(--color-strand-yellow),
+    var(--color-strand-orange),
+    var(--color-strand-pink),
+    var(--color-strand-purple),
+    var(--color-strand-blue),
+    var(--color-strand-green),
+    var(--color-strand-lime)
+  );
+}
+
+@utility bg-strands {
+  background-image: var(--strands);
+}
+
+@utility bg-strands-y {
+  background-image: linear-gradient(
+    180deg,
+    var(--color-strand-yellow),
+    var(--color-strand-orange),
+    var(--color-strand-pink),
+    var(--color-strand-purple),
+    var(--color-strand-blue),
+    var(--color-strand-green),
+    var(--color-strand-lime)
+  );
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+@layer components {
+  /* Buttons: one family, logo strands slide in underneath on hover */
+  .btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    overflow: hidden;
+    border-radius: 9999px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease,
+      transform 0.3s ease;
+  }
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset-inline: 18%;
+    bottom: 0;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: var(--strands);
+    transform: scaleX(0);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn:hover::after,
+  .btn:focus-visible::after {
+    transform: scaleX(1);
+  }
+  .btn:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+  .btn svg {
+    transition: transform 0.3s ease;
+  }
+  .btn:hover svg {
+    transform: translateX(3px);
+  }
+
+  .btn-primary {
+    background: var(--color-brand);
+    color: #fff;
+    box-shadow: 0 12px 24px -14px rgb(40 40 44 / 0.75);
+  }
+  .btn-primary:hover {
+    background: var(--color-brand-dark);
+    box-shadow: 0 16px 28px -14px rgb(40 40 44 / 0.85);
+  }
+
+  .btn-light {
+    background: var(--color-cream);
+    color: var(--color-brand);
+    box-shadow: 0 12px 26px -16px rgb(0 0 0 / 0.7);
+  }
+  .btn-light:hover {
+    background: #fff;
+  }
+
+  .btn-outline-light {
+    border: 1.5px solid rgb(255 255 255 / 0.75);
+    color: #fff;
+    background: rgb(255 255 255 / 0.04);
+    backdrop-filter: blur(4px);
+  }
+  .btn-outline-light:hover {
+    border-color: #fff;
+    background: rgb(255 255 255 / 0.16);
+  }
+
+  .btn-outline {
+    border: 1.5px solid rgb(85 86 91 / 0.55);
+    color: var(--color-brand);
+    background: rgb(255 255 255 / 0.45);
+  }
+  .btn-outline:hover {
+    border-color: var(--color-brand);
+    background: #fff;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  .btn,
+  .btn::after,
+  .btn svg {
+    transition: none;
+  }
+}
