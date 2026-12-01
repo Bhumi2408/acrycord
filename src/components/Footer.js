@@ -103,7 +103,7 @@ export default async function Footer() {
         </nav>
 
         {/* Collections */}
-        <div className="text-center sm:col-span-2 lg:absolute lg:left-[50.5cqw] lg:top-[6.6cqw] lg:w-[24.25cqw]">
+        <div className="sm:col-span-2 lg:absolute lg:left-[50.5cqw] lg:text-center lg:top-[6.6cqw] lg:w-[24.25cqw]">
           <div className="inline-flex flex-col items-start">
             <h2 className={`${heading} flex items-center gap-3 lg:gap-[1.1cqw]`}>
               <Image src="/images/rope-icon.png" alt="" width={107} height={75} className="h-8 w-auto lg:h-[2.4cqw]" />
@@ -116,7 +116,7 @@ export default async function Footer() {
             alt="Rope"
             width={157}
             height={85}
-            className="mx-auto mt-6 h-16 w-auto lg:mt-[1.2cqw] lg:h-[4cqw]"
+            className="mt-6 h-16 w-auto lg:mx-auto lg:mt-[1.2cqw] lg:h-[4cqw]"
           />
           <p className="mt-3 font-serif text-3xl lg:mt-[0.9cqw] lg:text-[1.85cqw] lg:leading-none">Rope</p>
           <p className="mt-2 text-white/85 lg:mt-[0.8cqw] lg:text-[1.05cqw]">Strong. Flexible. Stylish.</p>

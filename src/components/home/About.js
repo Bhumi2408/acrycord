@@ -20,28 +20,32 @@ export default function About() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="@container relative -mt-10 overflow-hidden bg-cream-light lg:-mt-[2.75rem] lg:aspect-[1672/830]"
+      className="@container relative isolate -mt-10 overflow-hidden bg-cream-light lg:-mt-[2.75rem] lg:aspect-[1672/905]"
     >
       <Image
         src="/images/about-bgg.png"
         alt="Acrycord ropes in beige, green and grey with a rope-woven lounge chair"
         fill
         sizes="100vw"
-        className="hidden object-cover object-top [mask-image:linear-gradient(to_bottom,black_90%,transparent)] lg:block"
+        className="hidden object-cover object-top [mask-image:linear-gradient(to_bottom,black_82%,transparent_92%)] lg:block"
       />
 
-      {/* Mobile / tablet: collage as its own block (top tucks under the hero) */}
-      <div className="relative aspect-[4/3] w-full sm:aspect-[16/10] lg:hidden">
-        <Image
-          src="/images/about-bgg.png"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover object-[0%_20%]"
-        />
+      {/*
+        Mobile / tablet: portrait artwork (941 x 1672). Its plain cream middle
+        matches the section colour, so the same image is shown twice — the
+        rope/leaves top behind the heading, the collage under the text — and
+        the cream between them stretches to fit the copy.
+      */}
+      <div className="absolute inset-0 -z-10 bg-[#fdf6f2] lg:hidden">
+        <div className="absolute inset-x-0 top-0 aspect-[941/1672] [mask-image:linear-gradient(to_bottom,black_24%,transparent_34%)]">
+          <Image src="/images/about-mobile.png" alt="" fill sizes="(min-width: 1024px) 1px, 100vw" className="object-cover" />
+        </div>
+        <div className="absolute inset-x-0 bottom-0 aspect-[941/1672] [mask-image:linear-gradient(to_top,black_47%,transparent_53%)]">
+          <Image src="/images/about-mobile.png" alt="" fill sizes="(min-width: 1024px) 1px, 100vw" className="object-cover" />
+        </div>
       </div>
 
-      <div className="px-5 pb-14 pt-10 sm:px-8 lg:absolute lg:left-[48.9cqw] lg:top-[calc(50%+1.375rem)] lg:w-[46cqw] lg:-translate-y-1/2 lg:p-0">
+      <div className="px-5 pb-[86vw] pt-[38vw] sm:px-8 lg:absolute lg:left-[48.9cqw] lg:top-[calc(50%-2.24cqw+1.375rem)] lg:w-[46cqw] lg:-translate-y-1/2 lg:p-0">
         <p className="flex items-center gap-3 text-sm font-bold uppercase tracking-[0.22em] text-brand lg:gap-[0.9cqw] lg:text-[1.05cqw]">
           About Us
           <StrandMark className="h-3 w-auto lg:h-[0.85cqw]" />

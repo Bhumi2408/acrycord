@@ -23,7 +23,7 @@ export default function ColourExperience({ colours }) {
     <section
       id="colours"
       aria-labelledby="colours-heading"
-      className="@container relative isolate overflow-hidden bg-[#fcefe4] lg:-mt-[3.67vw] lg:aspect-[1672/921]"
+      className="@container relative isolate overflow-hidden bg-[#fbf0e9] lg:-mt-[3.67vw] lg:aspect-[1672/921]"
     >
       <Image
         src="/images/podium-bgg.png"

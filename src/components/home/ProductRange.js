@@ -18,7 +18,7 @@ export default function ProductRange({ products }) {
     <section
       id="products"
       aria-labelledby="products-heading"
-      className="@container relative z-10 py-6 lg:aspect-[1024/235] lg:bg-[linear-gradient(to_bottom,var(--color-cream-light)_50%,transparent_50%)] lg:py-0"
+      className="@container relative z-10 lg:-mt-[4.5vw] lg:aspect-[1024/235] lg:py-0"
     >
       <Image
         src="/images/grey-wave.png"
@@ -28,7 +28,25 @@ export default function ProductRange({ products }) {
         className="-z-10 hidden object-fill lg:block"
       />
 
-      <div className="mx-3 rounded-[2rem] bg-linear-to-br from-brand to-brand-dark px-6 py-12 sm:px-10 lg:absolute lg:inset-0 lg:m-0 lg:rounded-none lg:bg-none lg:p-0">
+      {/*
+        Mobile / tablet: portrait artwork (941 x 1672). Top and bottom waves
+        are pinned to the section edges; the plain dark middle is recreated
+        as a matching gradient so the band can grow with the product list.
+      */}
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 overflow-hidden lg:hidden"
+        style={{ background: "radial-gradient(ellipse 80% 55% at 50% 50%, #363a44, #272a34)" }}
+      >
+        <div className="absolute inset-x-0 top-0 aspect-[941/1672] [mask-image:linear-gradient(to_bottom,black_17%,transparent_30%)]">
+          <Image src="/images/product-range-mobile-matched.png" alt="" fill sizes="(min-width: 1024px) 1px, 100vw" className="object-cover" />
+        </div>
+        <div className="absolute inset-x-0 bottom-0 aspect-[941/1672] [mask-image:linear-gradient(to_top,black_17%,transparent_30%)]">
+          <Image src="/images/product-range-mobile-matched.png" alt="" fill sizes="(min-width: 1024px) 1px, 100vw" className="object-cover" />
+        </div>
+      </div>
+
+      <div className="px-6 pb-[27vw] pt-[29vw] sm:px-10 lg:absolute lg:inset-0 lg:p-0">
         <div className="lg:absolute lg:left-[6.05cqw] lg:top-[45%] lg:-translate-y-1/2">
           <h2
             id="products-heading"
