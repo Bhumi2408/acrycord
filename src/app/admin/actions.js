@@ -3,6 +3,7 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { randomBytes } from "node:crypto";
+import sharp from "sharp";
 import { refresh, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import {
@@ -12,7 +13,7 @@ import {
   isConfigured,
   requireAdmin,
 } from "@/lib/auth";
-import { readSiteData, writeSiteData, SITE_TAG, UPLOAD_DIR } from "@/lib/site-data";
+import { readSiteData, writeSiteData, SITE_TAG } from "@/lib/site-data";
 
 const text = (v, max) => String(v ?? "").trim().slice(0, max);
 const newId = () => randomBytes(6).toString("hex");
@@ -92,19 +93,26 @@ export async function addProduct(_prev, formData) {
   if (!size) return { error: "Enter the product size or title (e.g. 5MM)." };
   if (!name) return { error: "Enter the product name." };
   if (!file || typeof file === "string" || file.size === 0) return { error: "Choose a product image." };
-  const ext = IMAGE_TYPES[file.type];
-  if (!ext) return { error: "Image must be JPG, PNG or WebP." };
+  if (!IMAGE_TYPES[file.type]) return { error: "Image must be JPG, PNG or WebP." };
   if (file.size > MAX_IMAGE) return { error: "Image must be 4 MB or smaller." };
 
   const buf = Buffer.from(await file.arrayBuffer());
   if (!looksLikeImage(buf, file.type)) return { error: "That file is not a valid image." };
 
-  const fileName = `${newId()}${ext}`;
-  await fs.mkdir(UPLOAD_DIR, { recursive: true });
-  await fs.writeFile(path.join(process.cwd(), "uploads", fileName), buf);
+  // Save as an optimised WebP sized for the product card.
+  // public/uploads is copied into /out by the static build.
+  let webp;
+  try {
+    webp = await sharp(buf).rotate().resize({ width: 900, withoutEnlargement: true }).webp({ quality: 80 }).toBuffer();
+  } catch {
+    return { error: "That file is not a valid image." };
+  }
+  const fileName = `${newId()}.webp`;
+  await fs.mkdir(path.join(process.cwd(), "public", "uploads"), { recursive: true });
+  await fs.writeFile(path.join(process.cwd(), "public", "uploads", fileName), webp);
 
   const data = await readSiteData();
-  data.products.push({ id: newId(), size, name, image: `/media/${fileName}` });
+  data.products.push({ id: newId(), size, name, image: `/uploads/${fileName}` });
   await save(data);
   return { ok: `${size} ${name} added.`, reset: newId() };
 }
@@ -117,8 +125,8 @@ export async function removeProduct(formData) {
   data.products = data.products.filter((p) => p.id !== id);
   await save(data);
   // Delete the uploaded image too (built-in images under /images are kept).
-  if (product?.image?.startsWith("/media/")) {
-    await fs.rm(path.join(process.cwd(), "uploads", path.basename(product.image)), { force: true });
+  if (product?.image?.startsWith("/uploads/")) {
+    await fs.rm(path.join(process.cwd(), "public", "uploads", path.basename(product.image)), { force: true });
   }
 }
 

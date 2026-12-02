@@ -13,7 +13,6 @@ import { cacheLife, cacheTag } from "next/cache";
 export const SITE_TAG = "site-data";
 
 const DATA_FILE = path.join(process.cwd(), "data", "site.json");
-export const UPLOAD_DIR = path.join(process.cwd(), "uploads");
 
 const EMPTY = {
   colours: [],

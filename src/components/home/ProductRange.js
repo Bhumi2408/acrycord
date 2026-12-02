@@ -21,7 +21,7 @@ export default function ProductRange({ products }) {
       className="@container relative z-10 lg:-mt-[4.5vw] lg:aspect-[1024/235] lg:py-0"
     >
       <Image
-        src="/images/grey-wave.png"
+        src="/images/grey-wave.webp"
         alt=""
         fill
         sizes="100vw"
@@ -39,10 +39,10 @@ export default function ProductRange({ products }) {
         style={{ background: "radial-gradient(ellipse 80% 55% at 50% 50%, #363a44, #272a34)" }}
       >
         <div className="absolute inset-x-0 top-0 aspect-[941/1672] [mask-image:linear-gradient(to_bottom,black_17%,transparent_30%)]">
-          <Image src="/images/product-range-mobile-matched.png" alt="" fill sizes="(min-width: 1024px) 1px, 100vw" className="object-cover" />
+          <Image src="/images/product-range-mobile-matched.webp" alt="" fill sizes="(min-width: 1024px) 1px, 100vw" className="object-cover" />
         </div>
         <div className="absolute inset-x-0 bottom-0 aspect-[941/1672] [mask-image:linear-gradient(to_top,black_17%,transparent_30%)]">
-          <Image src="/images/product-range-mobile-matched.png" alt="" fill sizes="(min-width: 1024px) 1px, 100vw" className="object-cover" />
+          <Image src="/images/product-range-mobile-matched.webp" alt="" fill sizes="(min-width: 1024px) 1px, 100vw" className="object-cover" />
         </div>
       </div>
 
@@ -73,7 +73,6 @@ export default function ProductRange({ products }) {
                     alt={`${p.size} ${p.name}`}
                     fill
                     sizes="(min-width: 1024px) 16vw, 45vw"
-                    unoptimized={p.image.startsWith("/media/")}
                     className="object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                 </div>

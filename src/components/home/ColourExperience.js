@@ -26,7 +26,7 @@ export default function ColourExperience({ colours }) {
       className="@container relative isolate overflow-hidden bg-[#fbf0e9] lg:-mt-[3.67vw] lg:aspect-[1672/921]"
     >
       <Image
-        src="/images/podium-bgg.png"
+        src="/images/podium-bgg.webp"
         alt=""
         fill
         sizes="100vw"
@@ -70,7 +70,7 @@ export default function ColourExperience({ colours }) {
         {/* 3D chair on the podium */}
         <div className="relative order-2 mt-6 aspect-[1072/921] w-full overflow-hidden lg:absolute lg:inset-y-0 lg:left-[35.885%] lg:right-0 lg:mt-0 lg:aspect-auto lg:w-auto lg:overflow-visible">
           <div className="absolute left-[-55.97%] top-[-2.17%] h-[102.17%] w-[155.97%] lg:hidden">
-            <Image src="/images/podium-bgg.png" alt="" fill sizes="160vw" className="object-cover" />
+            <Image src="/images/podium-bgg.webp" alt="" fill sizes="160vw" className="object-cover" />
           </div>
           <RopeChairScene colour={active.hex} className="absolute inset-0" />
         </div>

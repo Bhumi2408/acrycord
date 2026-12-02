@@ -43,7 +43,7 @@ export default function Testimonials() {
       className="relative isolate overflow-hidden bg-cream px-5 pb-20 pt-16 sm:px-8 lg:px-[6vw] lg:pb-[7vw] lg:pt-[5.5vw]"
     >
       <Image
-        src="/images/whychoose-bg.png"
+        src="/images/whychoose-bg.webp"
         alt=""
         fill
         sizes="100vw"

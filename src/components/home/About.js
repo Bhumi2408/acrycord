@@ -23,7 +23,7 @@ export default function About() {
       className="@container relative isolate -mt-10 overflow-hidden bg-cream-light lg:-mt-[2.75rem] lg:aspect-[1672/905]"
     >
       <Image
-        src="/images/about-bgg.png"
+        src="/images/about-bgg.webp"
         alt="Acrycord ropes in beige, green and grey with a rope-woven lounge chair"
         fill
         sizes="100vw"
@@ -38,10 +38,10 @@ export default function About() {
       */}
       <div className="absolute inset-0 -z-10 bg-[#fdf6f2] lg:hidden">
         <div className="absolute inset-x-0 top-0 aspect-[941/1672] [mask-image:linear-gradient(to_bottom,black_24%,transparent_34%)]">
-          <Image src="/images/about-mobile.png" alt="" fill sizes="(min-width: 1024px) 1px, 100vw" className="object-cover" />
+          <Image src="/images/about-mobile.webp" alt="" fill sizes="(min-width: 1024px) 1px, 100vw" className="object-cover" />
         </div>
         <div className="absolute inset-x-0 bottom-0 aspect-[941/1672] [mask-image:linear-gradient(to_top,black_47%,transparent_53%)]">
-          <Image src="/images/about-mobile.png" alt="" fill sizes="(min-width: 1024px) 1px, 100vw" className="object-cover" />
+          <Image src="/images/about-mobile.webp" alt="" fill sizes="(min-width: 1024px) 1px, 100vw" className="object-cover" />
         </div>
       </div>
 

@@ -20,9 +20,9 @@ export default async function Footer() {
   const links = [
     { label: "Home", href: "/" },
     { label: "About Us", href: "/about" },
-    { label: "Applications", href: "/#applications" },
+    { label: "Applications", href: "/applications" },
     { label: "Products", href: "/products" },
-    { label: "Testimonials", href: "/#testimonials" },
+    { label: "Colour Collection", href: "/colour-collection" },
     { label: "Contact Us", href: "/contact" },
   ];
 
@@ -43,7 +43,7 @@ export default async function Footer() {
 
   return (
     <footer className="@container relative isolate overflow-hidden bg-[#3b3c40] text-white lg:aspect-[2000/667]">
-      <Image src="/images/footer-bg.png" alt="" fill sizes="100vw" className="-z-10 object-cover" />
+      <Image src="/images/footer-bg.webp" alt="" fill sizes="100vw" className="-z-10 object-cover" />
 
       <div className="grid gap-12 px-6 pb-10 pt-16 sm:grid-cols-2 sm:px-10 lg:block lg:p-0">
         {/* Brand */}
@@ -51,7 +51,7 @@ export default async function Footer() {
           <span aria-hidden className="absolute inset-y-0 left-0 w-[3px] rounded-full bg-strands-y lg:bottom-auto lg:h-[10.1cqw] lg:w-[0.25cqw]" />
           <Link href="/" aria-label="Acrycord home" className="block">
             <Image
-              src="/logo.png"
+              src="/logo.webp"
               alt="Acrycord"
               width={4328}
               height={776}
@@ -106,13 +106,13 @@ export default async function Footer() {
         <div className="sm:col-span-2 lg:absolute lg:left-[50.5cqw] lg:text-center lg:top-[6.6cqw] lg:w-[24.25cqw]">
           <div className="inline-flex flex-col items-start">
             <h2 className={`${heading} flex items-center gap-3 lg:gap-[1.1cqw]`}>
-              <Image src="/images/rope-icon.png" alt="" width={107} height={75} className="h-8 w-auto lg:h-[2.4cqw]" />
+              <Image src="/images/rope-icon.webp" alt="" width={107} height={75} className="h-8 w-auto lg:h-[2.4cqw]" />
               Our Collections
             </h2>
             <span aria-hidden className={`${underline} ml-[3.4rem] lg:ml-[4.7cqw]`} />
           </div>
           <Image
-            src="/images/rope-knot.png"
+            src="/images/rope-knot.webp"
             alt="Rope"
             width={157}
             height={85}

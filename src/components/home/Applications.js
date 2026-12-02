@@ -3,10 +3,10 @@ import { ChairIcon, DiningIcon, PatioIcon, SofaIcon } from "../SiteIcons";
 import { StrandMark } from "../Strands";
 
 const ITEMS = [
-  { label: "Outdoor Chairs", icon: ChairIcon, image: "/images/app-outdoor-chairs.png" },
-  { label: "Dining Furniture", icon: DiningIcon, image: "/images/app-dining.png" },
-  { label: "Outdoor Sofas", icon: SofaIcon, image: "/images/app-sofas.png" },
-  { label: "Garden & Patio", icon: PatioIcon, image: "/images/app-garden.png" },
+  { label: "Outdoor Chairs", icon: ChairIcon, image: "/images/app-outdoor-chairs.webp" },
+  { label: "Dining Furniture", icon: DiningIcon, image: "/images/app-dining.webp" },
+  { label: "Outdoor Sofas", icon: SofaIcon, image: "/images/app-sofas.webp" },
+  { label: "Garden & Patio", icon: PatioIcon, image: "/images/app-garden.webp" },
 ];
 
 /* Desktop follows the 2000 x 393 design band, given a little extra height so
@@ -19,7 +19,7 @@ export default function Applications() {
       className="@container relative isolate overflow-hidden bg-[#4a4b4f] px-5 py-14 sm:px-8 lg:aspect-[2000/430] lg:p-0"
     >
       <Image
-        src="/images/grey-waves-bg.png"
+        src="/images/grey-waves-bg.webp"
         alt=""
         fill
         sizes="100vw"

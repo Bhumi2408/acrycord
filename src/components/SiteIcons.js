@@ -71,3 +71,40 @@ export const ChevronRight = (p) => (
     <path d="m9 6 6 6-6 6" />
   </svg>
 );
+
+export const TargetIcon = (p) => (
+  <svg {...base} {...p}>
+    <circle cx="12" cy="12" r="8.5" />
+    <circle cx="12" cy="12" r="5" />
+    <circle cx="12" cy="12" r="1.5" />
+    <path d="m13.5 10.5 6-6M17 3.5l2.5 1 1 2.5" />
+  </svg>
+);
+
+export const HandshakeIcon = (p) => (
+  <svg {...base} {...p}>
+    <path d="M2.5 11 6 7.5l3 1 3-2 3.5 1.5L21.5 11" />
+    <path d="m6 7.5-3.5 6L7 18l1.5-1.5M21.5 11 17 16.5l-2-1.5" />
+    <path d="m9.5 12 3 3M8 13.5l3 3M11 10.5l3.5 3.5a1.4 1.4 0 0 1-2 2" />
+  </svg>
+);
+
+export const CheckCircleIcon = (p) => (
+  <svg {...base} {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="m8 12.3 2.7 2.7L16.2 9.4" />
+  </svg>
+);
+
+export const RopeTwistIcon = (p) => (
+  <svg {...base} {...p}>
+    <path d="M2 15c3-6 5-6 7 0s4 6 7 0 4-6 6 0" />
+    <path d="M2 9c3 6 5 6 7 0s4-6 7 0 4 6 6 0" opacity="0.55" />
+  </svg>
+);
+
+export const SendIcon = (p) => (
+  <svg {...base} {...p}>
+    <path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5 21 3Z" />
+  </svg>
+);

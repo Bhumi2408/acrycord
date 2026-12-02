@@ -13,7 +13,7 @@ export default function Hero() {
   return (
     <section className="relative isolate z-10 overflow-hidden rounded-b-[2.5rem] bg-[#2b2a25] lg:rounded-b-[2.75rem]">
       <Image
-        src="/images/hero-bg.png"
+        src="/images/hero-bg.webp"
         alt="Outdoor lounge chair woven with acrylic rope, framed by a giant braided rope loop"
         fill
         priority

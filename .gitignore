@@ -40,5 +40,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# images uploaded from /admin (live on the server, not in git)
-/uploads/
+# original PNG artwork (site uses the .webp versions in /public)
+/_original-images/

@@ -21,7 +21,7 @@ export default function WhyChooseUs() {
       aria-labelledby="why-heading"
       className="relative isolate overflow-hidden bg-cream px-5 py-16 sm:px-8 lg:px-[6vw] lg:py-[5.5vw]"
     >
-      <Image src="/images/whychoose-bg.png" alt="" fill sizes="100vw" className="-z-10 object-cover object-bottom" />
+      <Image src="/images/whychoose-bg.webp" alt="" fill sizes="100vw" className="-z-10 object-cover object-bottom" />
 
       <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,2fr)] lg:gap-[4vw]">
         <div>

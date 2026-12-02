@@ -15,8 +15,10 @@ export const NAV = [
     children: [
       { label: "5MM Acrylic Rope", href: "/products#5mm" },
       { label: "7MM Acrylic Rope", href: "/products#7mm" },
+      { label: "Synthetic Wicker", href: "/products#wicker" },
     ],
   },
+  { label: "Applications", href: "/applications" },
   { label: "Colour Collection", href: "/colour-collection" },
   { label: "Contact", href: "/contact" },
 ];
@@ -25,6 +27,13 @@ export default function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  // Desktop dropdown: label of a menu just clicked — kept shut until the
+  // pointer leaves it, so it doesn't hang open over the new page.
+  const [shut, setShut] = useState(null);
+  const closeMenus = (label) => {
+    setShut(label);
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -61,7 +70,7 @@ export default function Header() {
       <div className="flex h-20 items-center justify-between gap-6 px-5 lg:h-24 lg:px-[50px]">
         <Link href="/" aria-label="Acrycord home" className="shrink-0">
           <Image
-            src="/logo.png"
+            src="/logo.webp"
             alt="Acrycord"
             width={4328}
             height={776}
@@ -77,17 +86,27 @@ export default function Header() {
             {NAV.map((item) => {
               const active =
                 item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+              const isShut = shut === item.label;
               return (
-                <li key={item.label} className="group relative">
+                <li
+                  key={item.label}
+                  className="group relative"
+                  onMouseLeave={() => isShut && setShut(null)}
+                >
                   <Link
                     href={item.href}
+                    onClick={() => closeMenus(item.label)}
                     className={`relative flex items-center gap-1 py-2 text-[15px] font-medium transition-colors ${
                       solid ? "text-ink hover:text-brand" : "text-white/90 hover:text-white"
                     }`}
                   >
                     {item.label}
                     {item.children && (
-                      <ChevronDown className="size-4 transition-transform duration-300 group-hover:rotate-180" />
+                      <ChevronDown
+                        className={`size-4 transition-transform duration-300 ${
+                          isShut ? "" : "group-hover:rotate-180 group-has-[:focus-visible]:rotate-180"
+                        }`}
+                      />
                     )}
                     <span
                       className={`absolute -bottom-1 left-0 h-[2.5px] rounded-full bg-strands transition-all duration-300 ${
@@ -96,11 +115,18 @@ export default function Header() {
                     />
                   </Link>
                   {item.children && (
-                    <ul className="invisible absolute left-1/2 top-full w-56 -translate-x-1/2 translate-y-2 overflow-hidden rounded-2xl bg-white p-2 opacity-0 shadow-xl ring-1 ring-black/5 transition-all duration-200 group-hover:visible group-hover:translate-y-1 group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                    <ul
+                      className={`invisible absolute left-1/2 top-full w-56 -translate-x-1/2 translate-y-2 overflow-hidden rounded-2xl bg-white p-2 opacity-0 shadow-xl ring-1 ring-black/5 transition-all duration-200 ${
+                        isShut
+                          ? ""
+                          : "group-hover:visible group-hover:translate-y-1 group-hover:opacity-100 group-has-[:focus-visible]:visible group-has-[:focus-visible]:translate-y-1 group-has-[:focus-visible]:opacity-100"
+                      }`}
+                    >
                       {item.children.map((c) => (
                         <li key={c.label}>
                           <Link
                             href={c.href}
+                            onClick={() => closeMenus(item.label)}
                             className="block rounded-xl px-4 py-2.5 text-sm text-ink transition-colors hover:bg-beige hover:text-brand"
                           >
                             {c.label}

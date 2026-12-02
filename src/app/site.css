@@ -185,3 +185,51 @@ body {
     transition: none;
   }
 }
+
+/* ---------- inner-page helpers ---------- */
+.bg-grid {
+  background-image:
+    linear-gradient(rgb(31 31 28 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(31 31 28 / 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fade-in {
+  animation: fade-in 0.5s ease both;
+}
+
+/* scroll reveal (see RevealObserver) */
+html.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--d, 0ms);
+}
+html.reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* rope that draws itself when its section is revealed */
+.rope-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 2.4s cubic-bezier(0.65, 0, 0.35, 1) 0.3s;
+}
+.is-visible .rope-draw,
+html:not(.reveal-ready) .rope-draw {
+  stroke-dashoffset: 0;
+}
+
+[id] {
+  scroll-margin-top: 110px;
+}
+.target-ring:target {
+  box-shadow: 0 0 0 3px var(--color-brand), 0 24px 48px -30px rgb(0 0 0 / 0.6);
+}
