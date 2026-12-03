@@ -8,19 +8,19 @@ import { StrandLine, StrandMark } from "../Strands";
  */
 const TESTIMONIALS = [
   {
-    name: "Client Name",
-    role: "Company, City",
-    quote: "Your customer's review goes here — one or two sentences about their experience with Acrycord ropes.",
+    name: "Rohit Sharma",
+    role: "New Delhi",
+    quote: "Excellent quality and durability! The acrylic ropes are strong, colour-rich and perfectly suited for our outdoor furniture designs. Very satisfied with the overall quality.",
   },
   {
-    name: "Client Name",
-    role: "Company, City",
-    quote: "Your customer's review goes here — what they made with the rope and how it has held up.",
+    name: "Amit Verma",
+    role: "Jaipur",
+    quote: "We have been using Acrycord ropes for our furniture production, and the results have been impressive. The finishing, flexibility and colour consistency are excellent.",
   },
   {
-    name: "Client Name",
-    role: "Company, City",
-    quote: "Your customer's review goes here — a short quote about colour, quality or service.",
+    name: "Priya Mehta",
+    role: "Mumbai",
+    quote: "Beautiful colour options and premium material quality. The ropes give our furniture a sophisticated look while ensuring long-lasting performance. Highly recommended!",
   },
 ];
 
