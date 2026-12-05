@@ -248,7 +248,7 @@ function AddProductForm({ action, state }) {
             <input name="size" required maxLength={20} placeholder="e.g. 5MM" className={inputCls} />
           </Field>
           <Field label="Name">
-            <input name="name" required maxLength={60} placeholder="e.g. Acrylic Rope" className={inputCls} />
+            <input name="name" required maxLength={60} placeholder="e.g. Acrylic & Polypropylene Rope" className={inputCls} />
           </Field>
           <Field label="Image (JPG, PNG or WebP, up to 4 MB)">
             <input

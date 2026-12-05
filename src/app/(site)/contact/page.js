@@ -6,7 +6,7 @@ import { getSiteData } from "@/lib/site-data";
 
 export const metadata = {
   title: "Contact Us | Acrycord",
-  description: "Get in touch with Acrycord for acrylic ropes, synthetic wicker, colour samples and quotes.",
+  description: "Get in touch with Acrycord for acrylic and polypropylene ropes, synthetic wicker, colour samples and quotes.",
 };
 
 const tel = (v) => v.replace(/[^\d+]/g, "");

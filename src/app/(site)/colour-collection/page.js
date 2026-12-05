@@ -8,7 +8,7 @@ import { getSiteData } from "@/lib/site-data";
 
 export const metadata = {
   title: "Colour Collection | Acrycord",
-  description: "Explore the Acrycord acrylic rope colour collection and synthetic wicker finishes.",
+  description: "Explore the Acrycord acrylic and polypropylene rope colour collection and synthetic wicker finishes.",
 };
 
 export default async function ColourCollectionPage() {
@@ -25,7 +25,7 @@ export default async function ColourCollectionPage() {
             Colour That <em className="text-gold">Lasts</em>
           </>
         }
-        text="Solution dyed acrylic ropes in a palette made for modern outdoor and indoor furniture."
+        text="Solution dyed acrylic and polypropylene ropes in a palette made for modern outdoor and indoor furniture."
         aside={
           <div className="grid grid-cols-5 gap-3">
             {colours.slice(0, 10).map((c, i) => (
@@ -49,7 +49,7 @@ export default async function ColourCollectionPage() {
         <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="flex items-center gap-3 text-sm font-bold uppercase tracking-[0.22em] text-brand">
-              Acrylic Rope
+              Acrylic & Polypropylene Rope
               <StrandMark className="h-3 w-auto" />
             </p>
             <h2 className="mt-3 font-serif text-4xl text-ink sm:text-5xl">{colours.length} Rope Colours</h2>

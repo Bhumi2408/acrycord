@@ -56,18 +56,18 @@ export default function ProductRange({ products }) {
           </h2>
           <StrandLine className="mt-3 w-20 lg:mt-[0.7cqw] lg:w-[6cqw]" />
           <p className="mt-3 max-w-xs text-lg leading-snug text-white/85 lg:mt-[0.8cqw] lg:max-w-[22cqw] lg:text-[1.3cqw]">
-            Versatile acrylic ropes designed for a wide range of applications.
+            Versatile acrylic and polypropylene ropes designed for a wide range of applications.
           </p>
         </div>
 
         <List scroll={scroll}>
           {products.map((p) => (
-            <li key={p.id} className="snap-start lg:h-full">
+            <li key={p.id} className="min-w-0 snap-start lg:h-full">
               <Link
                 href={`/products#${p.id}`}
-                className="group relative flex h-full items-stretch gap-4 overflow-hidden rounded-2xl bg-[#fbf8f2] p-1.5 shadow-[0_16px_30px_-18px_rgba(0,0,0,0.6)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_40px_-18px_rgba(0,0,0,0.7)] lg:gap-[1.7cqw] lg:rounded-[1.4cqw] lg:p-[0.5cqw]"
+                className="group relative flex h-full items-stretch gap-4 overflow-hidden rounded-2xl bg-[#fbf8f2] p-1.5 shadow-[0_16px_30px_-18px_rgba(0,0,0,0.6)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_40px_-18px_rgba(0,0,0,0.7)] lg:gap-[1.3cqw] lg:rounded-[1.4cqw] lg:p-[0.5cqw]"
               >
-                <div className="relative aspect-[152/88] w-[52%] shrink-0 overflow-hidden rounded-xl lg:aspect-auto lg:rounded-[1cqw]">
+                <div className="relative aspect-[152/88] w-[46%] shrink-0 sm:w-[50%] lg:w-[48%] overflow-hidden rounded-xl lg:aspect-auto lg:rounded-[1cqw]">
                   <Image
                     src={p.image}
                     alt={`${p.size} ${p.name}`}
@@ -81,7 +81,7 @@ export default function ProductRange({ products }) {
                     <p className="font-serif text-2xl font-bold leading-none text-ink lg:text-[1.85cqw]">
                       {p.size}
                     </p>
-                    <p className="mt-1 font-serif text-lg leading-tight text-ink lg:mt-[0.3cqw] lg:text-[1.4cqw]">
+                    <p className="mt-1 font-serif text-base leading-tight text-ink sm:text-lg lg:mt-[0.45cqw] lg:text-[1.05cqw] lg:leading-[1.25]">
                       {p.name}
                     </p>
                   </div>

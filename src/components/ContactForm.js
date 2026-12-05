@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { SendIcon, WhatsAppIcon } from "./SiteIcons";
+import { BTN_PAIR } from "@/lib/ui";
 
 const INTERESTS = [
-  { label: "5MM Acrylic Rope", color: "#d8c3a0" },
-  { label: "7MM Acrylic Rope", color: "#5b5b5d" },
+  { label: "5MM Acrylic & Polypropylene Rope", color: "#d8c3a0" },
+  { label: "7MM Acrylic & Polypropylene Rope", color: "#5b5b5d" },
   { label: "Synthetic Wicker", color: "#8a6a4a" },
   { label: "Colour Samples", strands: true },
 ];
@@ -109,7 +110,7 @@ export default function ContactForm({ email, whatsapp }) {
         />
       </label>
 
-      <div className="flex flex-wrap gap-3 sm:col-span-2">
+      <div className={`flex flex-wrap gap-3 sm:col-span-2 ${BTN_PAIR}`}>
         <button type="submit" className="btn btn-primary px-7 py-3.5">
           Send Enquiry <SendIcon className="size-4" />
         </button>

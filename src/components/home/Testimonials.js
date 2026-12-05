@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { StrandLine, StrandMark } from "../Strands";
+import { BrandText } from "../Brand";
 
 /*
  * REPLACE THESE with real customer reviews (with their permission).
@@ -99,7 +100,7 @@ export default function Testimonials() {
                   featured ? "text-white/90" : "text-ink/80"
                 }`}
               >
-                {t.quote}
+                <BrandText>{t.quote}</BrandText>
               </blockquote>
 
               <div

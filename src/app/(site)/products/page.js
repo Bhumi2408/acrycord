@@ -7,11 +7,12 @@ import { ArrowRight } from "@/components/Icons";
 import { MailIcon, PhoneIcon } from "@/components/SiteIcons";
 import { WEAVES, WICKER } from "@/data/wicker";
 import { getSiteData } from "@/lib/site-data";
+import { BTN_PAIR } from "@/lib/ui";
 
 export const metadata = {
   title: "Products | Acrycord",
   description:
-    "Acrycord acrylic ropes in 5MM and 7MM, and the Synthetic Wicker Collection of HDPE rattan weaves for outdoor furniture.",
+    "Acrycord acrylic and polypropylene ropes in 5MM and 7MM, and the Synthetic Wicker Collection of HDPE rattan weaves for outdoor furniture.",
 };
 
 const tel = (v) => v.replace(/[^\d+]/g, "");
@@ -63,12 +64,13 @@ export default async function ProductsPage() {
             <em className="text-gold">Outdoor Living</em>
           </>
         }
-        text="Premium acrylic ropes and synthetic wicker weaves for furniture makers and design applications."
+        text="Premium acrylic and polypropylene ropes and synthetic wicker weaves for furniture makers and design applications."
         aside={<SampleFan />}
       >
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className={`mt-8 flex flex-wrap gap-3 ${BTN_PAIR}`}>
           <a href="#acrylic" className="btn btn-light px-6 py-3 text-sm">
-            Acrylic Ropes
+            <span className="sm:hidden">Ropes</span>
+            <span className="hidden sm:inline">Acrylic &amp; Polypropylene Ropes</span>
           </a>
           <a href="#wicker" className="btn btn-outline-light px-6 py-3 text-sm">
             Synthetic Wicker
@@ -79,12 +81,12 @@ export default async function ProductsPage() {
       {/* Acrylic ropes */}
       <section id="acrylic" className="bg-cream-light px-5 py-16 sm:px-8 lg:px-[6vw] lg:py-[5vw]">
         <div data-reveal className="max-w-2xl">
-          <Eyebrow>Acrylic Rope</Eyebrow>
+          <Eyebrow>Acrylic & Polypropylene Rope</Eyebrow>
           <h2 className="mt-3 font-serif text-4xl text-ink sm:text-5xl">
-            Premium <em className="text-brand">Acrylic Ropes</em>
+            Premium <em className="text-brand">Acrylic & Polypropylene Ropes</em>
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-ink/75">
-            Crafted using European 100% solution dyed acrylic yarn — lasting strength, vibrant colour and
+            Crafted using European 100% solution dyed acrylic and polypropylene yarn — lasting strength, vibrant colour and
             all-weather performance for modern outdoor and indoor furniture.
           </p>
         </div>
@@ -116,7 +118,7 @@ export default async function ProductsPage() {
                 </h3>
                 <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-dashed border-ink/15 pt-5 sm:grid-cols-3">
                   {[
-                    ["Material", "100% Solution Dyed Acrylic"],
+                    ["Material", "100% Solution Dyed Acrylic & Polypropylene"],
                     ["Yarn", "European"],
                     ["Colours", `${colours.length} options`],
                   ].map(([k, v]) => (
@@ -137,7 +139,7 @@ export default async function ProductsPage() {
                       />
                     ))}
                   </ul>
-                  <div className="flex gap-2">
+                  <div className={`flex w-full gap-2 sm:w-auto ${BTN_PAIR}`}>
                     <Link href="/colour-collection/" className="btn btn-outline px-5 py-2.5 text-sm">
                       Colours
                     </Link>

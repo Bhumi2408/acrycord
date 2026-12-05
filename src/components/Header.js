@@ -13,8 +13,8 @@ export const NAV = [
     label: "Products",
     href: "/products",
     children: [
-      { label: "5MM Acrylic Rope", href: "/products#5mm" },
-      { label: "7MM Acrylic Rope", href: "/products#7mm" },
+      { label: "5MM Acrylic & Polypropylene Rope", href: "/products#5mm" },
+      { label: "7MM Acrylic & Polypropylene Rope", href: "/products#7mm" },
       { label: "Synthetic Wicker", href: "/products#wicker" },
     ],
   },
@@ -116,7 +116,7 @@ export default function Header() {
                   </Link>
                   {item.children && (
                     <ul
-                      className={`invisible absolute left-1/2 top-full w-56 -translate-x-1/2 translate-y-2 overflow-hidden rounded-2xl bg-white p-2 opacity-0 shadow-xl ring-1 ring-black/5 transition-all duration-200 ${
+                      className={`invisible absolute left-1/2 top-full w-72 -translate-x-1/2 translate-y-2 overflow-hidden rounded-2xl bg-white p-2 opacity-0 shadow-xl ring-1 ring-black/5 transition-all duration-200 ${
                         isShut
                           ? ""
                           : "group-hover:visible group-hover:translate-y-1 group-hover:opacity-100 group-has-[:focus-visible]:visible group-has-[:focus-visible]:translate-y-1 group-has-[:focus-visible]:opacity-100"

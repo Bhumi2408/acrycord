@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ChairIcon, DiningIcon, PatioIcon, SofaIcon } from "../SiteIcons";
 import { StrandMark } from "../Strands";
+import { Brand } from "../Brand";
 
 const ITEMS = [
   { label: "Outdoor Chairs", icon: ChairIcon, image: "/images/app-outdoor-chairs.webp" },
@@ -46,7 +47,7 @@ export default function Applications() {
           Real Spaces
         </h2>
         <p className="mt-4 max-w-md text-[17px] leading-relaxed text-white/85 lg:mt-[1.1cqw] lg:text-[1cqw] lg:leading-[1.4]">
-          Versatile and durable, Acrycord ropes are perfect for a wide range of
+          Versatile and durable, <Brand /> ropes are perfect for a wide range of
           indoor and outdoor furniture.
         </p>
       </div>

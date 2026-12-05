@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import { Brand } from "@/components/Brand";
 import CtaBand from "@/components/CtaBand";
 import WeaveExplorer from "@/components/WeaveExplorer";
 import { ArrowRight, Palette, Spool } from "@/components/Icons";
@@ -9,18 +10,18 @@ import { CheckCircleIcon, HandshakeIcon, RopeTwistIcon, TargetIcon } from "@/com
 export const metadata = {
   title: "About Us | Acrycord",
   description:
-    "Acrycord is an Indian manufacturer of premium acrylic ropes, crafted using European 100% solution dyed acrylic yarn.",
+    "Acrycord is an Indian manufacturer of premium acrylic and polypropylene ropes, crafted using European 100% solution dyed acrylic and polypropylene yarn.",
 };
 
 const STEPS = [
-  { icon: Spool, title: "Choose the Yarn", text: "We use 100% solution-dyed acrylic yarn for lasting colour." },
+  { icon: Spool, title: "Choose the Yarn", text: "We use 100% solution-dyed acrylic and polypropylene yarn for lasting colour." },
   { icon: Palette, title: "Build the Colour", text: "A refined palette for versatile design needs." },
   { icon: RopeTwistIcon, title: "Form the Rope", text: "Precision construction for superior strength." },
   { icon: CheckCircleIcon, title: "Check the Finish", text: "A flawless finish, ready for creative use." },
 ];
 
 const GUIDES = [
-  { title: "Material Focus", text: "Premium acrylic yarn for strength and longevity.", image: "/about/rope-stack.webp" },
+  { title: "Material Focus", text: "Premium acrylic and polypropylene yarn for strength and longevity.", image: "/about/rope-stack.webp" },
   { title: "Colour Consistency", text: "Rich, lasting colours across every batch.", image: "/images/rope-5mm.jpg" },
   { title: "Designed for Use", text: "Ropes that perform beautifully in real spaces.", image: "/about/rope-grey.webp" },
 ];
@@ -50,7 +51,7 @@ export default function AboutPage() {
             Strength of <em className="text-gold">Every Strand</em>
           </>
         }
-        text="An Indian acrylic rope manufacturer, working with European 100% solution-dyed acrylic yarn to create rope for furniture makers and design applications."
+        text="An Indian acrylic and polypropylene rope manufacturer, working with European 100% solution-dyed acrylic and polypropylene yarn to create rope for furniture makers and design applications."
       />
 
       {/* Our Story — background artwork carries the collage on the left */}
@@ -87,17 +88,17 @@ export default function AboutPage() {
             <span aria-hidden className="h-px max-w-40 flex-1 bg-[#a07a3c]/60" />
           </div>
           <p className="mt-5 text-lg leading-relaxed text-ink/80 xl:mt-[1.2vw] xl:text-[clamp(16px,1.2vw,20px)]">
-            Acrycord is a proudly Indian manufacturer of premium acrylic ropes, crafted using European
-            100% solution dyed acrylic yarn. We combine advanced manufacturing expertise with a passion
+            <Brand /> is a proudly Indian manufacturer of premium acrylic and polypropylene ropes, crafted using European
+            100% solution dyed acrylic and polypropylene yarn. We combine advanced manufacturing expertise with a passion
             for durable, beautiful and weather-ready woven solutions for modern indoor and outdoor spaces.
           </p>
           <p className="mt-4 leading-relaxed text-ink/70 xl:mt-[0.9vw] xl:text-[clamp(14px,1vw,17px)]">
-            We carefully select premium acrylic yarn, plan colours with precision and craft ropes that are
+            We carefully select premium acrylic and polypropylene yarn, plan colours with precision and craft ropes that are
             strong, smooth and consistent. Every strand goes through a thoughtful process to ensure the
             perfect balance of durability, flexibility and refined finish.
           </p>
           <ul className="mt-6 flex flex-wrap gap-2 xl:mt-[1.4vw]">
-            {["100% Solution Dyed Acrylic", "European Yarn", "5MM & 7MM", "Indoor & Outdoor"].map((t) => (
+            {["100% Solution Dyed Acrylic & Polypropylene", "European Yarn", "5MM & 7MM", "Indoor & Outdoor"].map((t) => (
               <li key={t} className="rounded-full bg-white/80 px-4 py-2 text-sm font-semibold text-ink ring-1 ring-black/5">
                 {t}
               </li>
@@ -158,9 +159,9 @@ export default function AboutPage() {
               key={g.title}
               data-reveal
               style={{ "--d": `${i * 120}ms` }}
-              className="group flex items-stretch gap-5 rounded-[1.5rem] bg-white p-3 shadow-[0_24px_44px_-34px_rgba(0,0,0,0.55)] ring-1 ring-black/5 transition duration-300 hover:-translate-y-1"
+              className="group flex min-w-0 items-stretch gap-4 rounded-[1.5rem] bg-white p-3 sm:gap-5 shadow-[0_24px_44px_-34px_rgba(0,0,0,0.55)] ring-1 ring-black/5 transition duration-300 hover:-translate-y-1"
             >
-              <div className="relative aspect-square w-32 shrink-0 overflow-hidden rounded-2xl sm:w-36">
+              <div className="relative aspect-square w-24 shrink-0 overflow-hidden rounded-2xl sm:w-36">
                 <Image src={g.image} alt="" fill sizes="150px" className="object-cover transition-transform duration-700 group-hover:scale-110" />
               </div>
               <div className="flex items-stretch gap-4 py-3 pr-3">
@@ -182,7 +183,7 @@ export default function AboutPage() {
             {
               icon: TargetIcon,
               title: "Vision",
-              text: "To be a trusted global choice for premium acrylic rope solutions that elevate the beauty, comfort and durability of modern living spaces.",
+              text: "To be a trusted global choice for premium acrylic and polypropylene rope solutions that elevate the beauty, comfort and durability of modern living spaces.",
             },
             {
               icon: HandshakeIcon,

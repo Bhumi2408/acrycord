@@ -3,6 +3,7 @@
 @theme {
   --font-serif: var(--font-dm-serif), Georgia, serif;
   --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-brand: var(--font-source-sans), "Myriad Pro", "Segoe UI", sans-serif;
 
   /* Surfaces — matched to the background artwork */
   --color-cream: #fbf2e9;
@@ -233,3 +234,4 @@ html:not(.reveal-ready) .rope-draw {
 .target-ring:target {
   box-shadow: 0 0 0 3px var(--color-brand), 0 24px 48px -30px rgb(0 0 0 / 0.6);
 }
+

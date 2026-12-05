@@ -3,6 +3,7 @@ import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { getSiteData } from "@/lib/site-data";
 import { ArrowRight } from "./Icons";
+import { Brand } from "./Brand";
 import { ChevronRight, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "./SiteIcons";
 
 async function currentYear() {
@@ -174,7 +175,7 @@ export default async function Footer() {
       <div className="flex items-center gap-4 px-6 pb-8 text-sm text-white/85 sm:px-10 lg:absolute lg:inset-x-0 lg:top-[29.6cqw] lg:gap-[1.4cqw] lg:p-0 lg:px-[2cqw] lg:text-[1.05cqw]">
         <span aria-hidden className="h-px flex-1 bg-white/35" />
         <p className="text-center">
-          © {year} Acrycord. All Rights Reserved.
+          © {year} <Brand />. All Rights Reserved.
           <span aria-hidden className="mx-2 text-white/40">|</span>
           <a
             href="https://www.cybertricksmedia.com/"

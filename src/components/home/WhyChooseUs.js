@@ -2,11 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Droplet, Palette, ShieldCheck, Spool, Sun, SunCloud } from "../Icons";
 import { StrandMark } from "../Strands";
+import { Brand } from "../Brand";
+import { BTN_PAIR } from "@/lib/ui";
 
 // Every point here comes from Acrycord's own design copy (hero, about, stats).
 // Icon colours are the logo strands, darkened slightly for contrast on white.
 const POINTS = [
-  { icon: Spool, color: "#c99a00", title: "100% Solution Dyed Acrylic", text: "Crafted using premium European acrylic yarn." },
+  { icon: Spool, color: "#c99a00", title: "100% Solution Dyed Acrylic & Polypropylene", text: "Crafted using premium European acrylic and polypropylene yarn." },
   { icon: Sun, color: "#de7810", title: "UV Resistance", text: "Lasting colour for outdoor furniture." },
   { icon: SunCloud, color: "#d1136d", title: "All-Weather Performance", text: "For modern outdoor and indoor furniture." },
   { icon: Droplet, color: "#7d4290", title: "Low Moisture Absorption", text: "Lasting strength for outdoor use." },
@@ -33,18 +35,18 @@ export default function WhyChooseUs() {
             id="why-heading"
             className="mt-3 font-serif text-4xl leading-[1.08] text-ink sm:text-5xl lg:text-[clamp(2.5rem,3.3vw,3.75rem)]"
           >
-            Why Choose <em className="text-brand">Acrycord</em>
+            Why Choose <Brand className="text-brand" />
           </h2>
           <p className="mt-5 text-[17px] leading-relaxed text-ink/75 lg:text-[clamp(15px,1.15vw,19px)]">
-            Premium acrylic ropes crafted using European 100% solution dyed
-            acrylic yarn — for lasting colour, strength and all-weather
+            Premium acrylic and polypropylene ropes crafted using European 100% solution dyed
+            acrylic and polypropylene yarn — for lasting colour, strength and all-weather
             performance.
           </p>
           <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-2 text-sm font-semibold text-ink ring-1 ring-black/5">
             <span aria-hidden className="block h-2 w-8 rounded-full bg-strands" />
             Available in 5MM &amp; 7MM
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className={`mt-8 flex flex-wrap gap-3 ${BTN_PAIR}`}>
             <Link href="/contact" className="btn btn-primary px-6 py-3 text-sm lg:text-[clamp(14px,1vw,16px)]">
               Request a Quote <ArrowRight className="size-4" />
             </Link>

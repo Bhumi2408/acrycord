@@ -12,8 +12,8 @@ export const metadata = {
 };
 
 const MATERIALS = {
-  "5mm": { label: "5MM Acrylic Rope", href: "/products/#5mm" },
-  "7mm": { label: "7MM Acrylic Rope", href: "/products/#7mm" },
+  "5mm": { label: "5MM Acrylic & Polypropylene Rope", href: "/products/#5mm" },
+  "7mm": { label: "7MM Acrylic & Polypropylene Rope", href: "/products/#7mm" },
   wicker: { label: "Synthetic Wicker", href: "/products/#wicker" },
 };
 
@@ -54,11 +54,11 @@ const USES = [
 
 const COMPARE = [
   {
-    name: "Acrylic Rope",
+    name: "Acrylic & Polypropylene Rope",
     dark: true,
     href: "/products/#acrylic",
     points: [
-      "100% solution dyed acrylic",
+      "100% solution dyed acrylic & polypropylene",
       "European yarn",
       "5MM & 7MM",
       "10+ colour options",
@@ -206,7 +206,7 @@ export default function ApplicationsPage() {
               </ul>
               <Link
                 href={m.href}
-                className={`btn mt-8 self-start px-6 py-3 text-sm ${m.dark ? "btn-light" : "btn-primary"}`}
+                className={`btn mt-8 max-w-full self-start whitespace-normal px-6 py-3 text-left text-sm ${m.dark ? "btn-light" : "btn-primary"}`}
               >
                 Explore {m.name} <ArrowRight className="size-4" />
               </Link>

@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "../Icons";
 import { StrandMark } from "../Strands";
+import { BTN_PAIR } from "@/lib/ui";
 
 const RopeChairScene = dynamic(() => import("./RopeChairScene"), { ssr: false });
 
@@ -121,12 +122,12 @@ export default function ColourExperience({ colours }) {
         </ul>
 
         {/* Actions */}
-        <div className="order-4 flex flex-wrap gap-3 px-5 pb-14 pt-8 sm:px-8 lg:absolute lg:left-[6cqw] lg:top-[44.27cqw] lg:gap-[1.1cqw] lg:p-0">
+        <div className={`order-4 flex flex-wrap gap-3 px-5 pb-14 pt-8 sm:px-8 lg:absolute lg:left-[6cqw] lg:top-[44.27cqw] lg:gap-[1.1cqw] lg:p-0 ${BTN_PAIR}`}>
           <Link
             href={`/colour-collection#${active.code}`}
             className="btn btn-primary px-6 py-3 lg:h-[2.9cqw] lg:px-[1.8cqw] lg:py-0 lg:text-[1.02cqw]"
           >
-            View This Colour in Detail <ArrowRight className="size-4 lg:size-[1.1cqw]" />
+            View <span className="hidden sm:inline">This </span>Colour<span className="hidden sm:inline"> in Detail</span> <ArrowRight className="size-4 lg:size-[1.1cqw]" />
           </Link>
           <Link
             href="/contact"

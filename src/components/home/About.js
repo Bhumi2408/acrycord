@@ -2,9 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Palette, ShieldCheck, Spool, SunCloud } from "../Icons";
 import { StrandMark } from "../Strands";
+import { Brand } from "../Brand";
 
 const FEATURES = [
-  { icon: Spool, label: "Premium\nAcrylic Yarn" },
+  { icon: Spool, label: "Premium Acrylic &\nPolypropylene Yarn" },
   { icon: ShieldCheck, label: "Long-Lasting\nDurability" },
   { icon: SunCloud, label: "All-Weather\nPerformance" },
   { icon: Palette, label: "Fade-Resistant\nColours" },
@@ -56,11 +57,11 @@ export default function About() {
         >
           Behind Every Durable
           <br className="hidden lg:block" /> Design is{" "}
-          <em className="text-brand">ACRYCORD</em>
+          <Brand className="text-brand" />
         </h2>
         <p className="mt-4 text-[17px] leading-relaxed text-ink/80 lg:mt-[1.1cqw] lg:max-w-[41cqw] lg:text-[1.18cqw] lg:leading-[1.55]">
-          We are a leading Indian manufacturer of premium acrylic ropes,
-          crafted using European 100% solution dyed acrylic yarn. Our ropes
+          We are a leading Indian manufacturer of premium acrylic and polypropylene ropes,
+          crafted using European 100% solution dyed acrylic and polypropylene yarn. Our ropes
           are designed to bring lasting strength, vibrant colour and
           all-weather performance to modern outdoor and indoor furniture.
         </p>
