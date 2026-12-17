@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import { getSiteData } from "@/lib/site-data";
 import { Brand } from "@/components/Brand";
 import CtaBand from "@/components/CtaBand";
 import WeaveExplorer from "@/components/WeaveExplorer";
@@ -38,7 +39,9 @@ function SectionTitle({ children }) {
   );
 }
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const { weaves, products } = await getSiteData();
+  const sizes = [...new Set(products.map((p) => p.size))].join(" & ");
   return (
     <main>
       <PageHero
@@ -98,7 +101,7 @@ export default function AboutPage() {
             perfect balance of durability, flexibility and refined finish.
           </p>
           <ul className="mt-6 flex flex-wrap gap-2 xl:mt-[1.4vw]">
-            {["100% Solution Dyed Acrylic & Polypropylene", "European Yarn", "5MM & 7MM", "Indoor & Outdoor"].map((t) => (
+            {["100% Solution Dyed Acrylic & Polypropylene", "European Yarn", sizes, "Indoor & Outdoor"].filter(Boolean).map((t) => (
               <li key={t} className="rounded-full bg-white/80 px-4 py-2 text-sm font-semibold text-ink ring-1 ring-black/5">
                 {t}
               </li>
@@ -216,7 +219,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <WeaveExplorer id="about-wicker" />
+      <WeaveExplorer id="about-wicker" weaves={weaves} />
 
       <CtaBand />
     </main>

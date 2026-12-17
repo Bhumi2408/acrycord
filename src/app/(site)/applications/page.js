@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import { getSiteData } from "@/lib/site-data";
 import CtaBand from "@/components/CtaBand";
 import { StrandMark } from "@/components/Strands";
 import { ArrowRight } from "@/components/Icons";
@@ -11,11 +12,6 @@ export const metadata = {
   description: "Acrycord ropes and synthetic wicker for outdoor chairs, dining furniture, outdoor sofas and garden & patio spaces.",
 };
 
-const MATERIALS = {
-  "5mm": { label: "5MM Acrylic & Polypropylene Rope", href: "/products/#5mm" },
-  "7mm": { label: "7MM Acrylic & Polypropylene Rope", href: "/products/#7mm" },
-  wicker: { label: "Synthetic Wicker", href: "/products/#wicker" },
-};
 
 const USES = [
   {
@@ -52,35 +48,50 @@ const USES = [
   },
 ];
 
-const COMPARE = [
-  {
-    name: "Acrylic & Polypropylene Rope",
-    dark: true,
-    href: "/products/#acrylic",
-    points: [
-      "100% solution dyed acrylic & polypropylene",
-      "European yarn",
-      "5MM & 7MM",
-      "10+ colour options",
-      "UV resistance & all-weather performance",
-      "5-year warranty",
-    ],
-  },
-  {
-    name: "Synthetic Wicker",
-    href: "/products/#wicker",
-    points: [
-      "100% virgin HDPE",
-      "8mm flat weave",
-      "5 finishes — teak, honey, driftwood, espresso, mocha",
-      "100% waterproof",
-      "Mold & mildew resistant",
-      "Washable, low maintenance",
-    ],
-  },
-];
+/** "Works with" chips: suggested products that exist, plus any newer ones, plus wicker. */
+function worksWith(use, products, weaves) {
+  const chips = products
+    .filter((p) => use.materials.includes(p.id) || !["5mm", "7mm"].includes(p.id))
+    .map((p) => ({ label: `${p.size} ${p.name}`, href: `/products/#${p.id}` }));
+  if (use.materials.includes("wicker") && weaves.length) chips.push({ label: "Synthetic Wicker", href: "/products/#wicker" });
+  return chips;
+}
 
-export default function ApplicationsPage() {
+function compare(products, colours, weaves) {
+  const sizes = [...new Set(products.map((p) => p.size))].join(" & ");
+  const widths = [...new Set(weaves.map((w) => w.width).filter(Boolean))].join(" / ");
+  return [
+    {
+      name: "Acrylic & Polypropylene Rope",
+      dark: true,
+      href: "/products/#acrylic",
+      points: [
+        "100% solution dyed acrylic & polypropylene",
+        "European yarn",
+        sizes,
+        colours.length && `${colours.length} colour options`,
+        "UV resistance & all-weather performance",
+        "5-year warranty",
+      ].filter(Boolean),
+    },
+    {
+      name: "Synthetic Wicker",
+      href: "/products/#wicker",
+      points: [
+        "100% virgin HDPE",
+        widths && `${widths} weave`,
+        weaves.length && `${weaves.length} finishes — ${weaves.map((w) => w.name).join(", ")}`,
+        "100% waterproof",
+        "Mold & mildew resistant",
+        "Washable, low maintenance",
+      ].filter(Boolean),
+    },
+  ];
+}
+
+export default async function ApplicationsPage() {
+  const { products, colours, weaves } = await getSiteData();
+  const COMPARE = compare(products, colours, weaves);
   return (
     <main>
       <PageHero
@@ -157,13 +168,13 @@ export default function ApplicationsPage() {
                   </ul>
                   <p className="mt-7 text-[11px] uppercase tracking-[0.2em] text-ink/50">Works with</p>
                   <ul className="mt-2 flex flex-wrap gap-2">
-                    {u.materials.map((m) => (
-                      <li key={m}>
+                    {worksWith(u, products, weaves).map((m) => (
+                      <li key={m.href}>
                         <Link
-                          href={MATERIALS[m].href}
+                          href={m.href}
                           className="inline-flex rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink ring-1 ring-black/10 transition hover:bg-brand hover:text-white"
                         >
-                          {MATERIALS[m].label}
+                          {m.label}
                         </Link>
                       </li>
                     ))}

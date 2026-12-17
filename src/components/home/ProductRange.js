@@ -103,7 +103,7 @@ export default function ProductRange({ products }) {
 }
 
 const LIST =
-  "mt-8 grid gap-4 lg:absolute lg:left-[33.5cqw] lg:top-[33.6%] lg:mt-0 lg:h-[41.7%] lg:w-[61.7cqw] lg:gap-[2.3cqw]";
+  "mt-8 grid gap-4 lg:absolute lg:left-[33.5cqw] lg:top-[30%] lg:mt-0 lg:h-[50%] lg:w-[61.7cqw] lg:gap-[2.3cqw]";
 const RAIL =
   "auto-cols-[85%] grid-flow-col snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain [scrollbar-width:none] sm:auto-cols-[calc(50%-0.5rem)] lg:auto-cols-[29.7cqw] [&::-webkit-scrollbar]:hidden";
 

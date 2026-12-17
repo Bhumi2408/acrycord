@@ -5,7 +5,7 @@ import CtaBand from "@/components/CtaBand";
 import { StrandMark } from "@/components/Strands";
 import { ArrowRight } from "@/components/Icons";
 import { MailIcon, PhoneIcon } from "@/components/SiteIcons";
-import { WEAVES, WICKER } from "@/data/wicker";
+import { WICKER } from "@/data/wicker";
 import { getSiteData } from "@/lib/site-data";
 import { BTN_PAIR } from "@/lib/ui";
 
@@ -27,14 +27,15 @@ function Eyebrow({ children, light }) {
 }
 
 /** Fanned stack of wicker samples; spreads out on hover. */
-function SampleFan() {
+function SampleFan({ weaves }) {
+  const mid = (weaves.length - 1) / 2;
   return (
     <div className="group relative mx-auto h-[24rem] w-full max-w-xl">
-      {WEAVES.map((w, k) => (
+      {weaves.map((w, k) => (
         <div
           key={w.code}
           className="absolute left-1/2 top-1/2 w-[80%] overflow-hidden rounded-xl shadow-[0_24px_40px_-18px_rgba(0,0,0,0.85)] ring-4 ring-white/90 transition-transform duration-700 ease-out [transform:translate(-50%,-50%)_translateY(var(--y))_rotate(var(--r))] group-hover:[transform:translate(-50%,-50%)_translateY(var(--y2))_rotate(0deg)]"
-          style={{ "--y": `${(k - 2) * 34}px`, "--y2": `${(k - 2) * 74}px`, "--r": `${(k - 2) * -4}deg`, zIndex: k }}
+          style={{ "--y": `${(k - mid) * 34}px`, "--y2": `${(k - mid) * Math.min(74, 300 / weaves.length)}px`, "--r": `${(k - mid) * -4}deg`, zIndex: k }}
         >
           <div className="relative aspect-[3.6/1]">
             <Image src={w.image} alt="" fill sizes="30vw" className="object-cover" />
@@ -49,7 +50,7 @@ function SampleFan() {
 }
 
 export default async function ProductsPage() {
-  const { products, colours, contact } = await getSiteData();
+  const { products, colours, contact, weaves } = await getSiteData();
 
   return (
     <main>
@@ -65,7 +66,7 @@ export default async function ProductsPage() {
           </>
         }
         text="Premium acrylic and polypropylene ropes and synthetic wicker weaves for furniture makers and design applications."
-        aside={<SampleFan />}
+        aside={weaves.length ? <SampleFan weaves={weaves.slice(0, 5)} /> : null}
       >
         <div className={`mt-8 flex flex-wrap gap-3 ${BTN_PAIR}`}>
           <a href="#acrylic" className="btn btn-light px-6 py-3 text-sm">
@@ -118,10 +119,10 @@ export default async function ProductsPage() {
                 </h3>
                 <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-dashed border-ink/15 pt-5 sm:grid-cols-3">
                   {[
-                    ["Material", "100% Solution Dyed Acrylic & Polypropylene"],
-                    ["Yarn", "European"],
-                    ["Colours", `${colours.length} options`],
-                  ].map(([k, v]) => (
+                    ["Material", p.material],
+                    ["Yarn", p.yarn],
+                    ["Colours", p.colours || `${colours.length} options`],
+                  ].filter(([, v]) => v).map(([k, v]) => (
                     <div key={k}>
                       <dt className="text-[11px] uppercase tracking-[0.2em] text-ink/50">{k}</dt>
                       <dd className="mt-1 font-medium text-ink">{v}</dd>
@@ -180,7 +181,7 @@ export default async function ProductsPage() {
         </p>
 
         <div className="mt-10 space-y-6">
-          {WEAVES.map((w, i) => (
+          {weaves.map((w, i) => (
             <article
               key={w.code}
               id={w.code.toLowerCase()}
@@ -191,7 +192,7 @@ export default async function ProductsPage() {
                 <div className="flex gap-2">
                   <span className="rounded-full bg-ink px-3 py-1 text-xs font-bold tracking-wider text-white">{w.code}</span>
                   <span className="rounded-full border border-ink/15 px-3 py-1 text-xs tracking-wider text-ink/60">
-                    0{i + 1} / 0{WEAVES.length}
+                    {String(i + 1).padStart(2, "0")} / {String(weaves.length).padStart(2, "0")}
                   </span>
                 </div>
                 <div className="relative mt-6 overflow-hidden rounded-xl shadow-[0_18px_30px_-22px_rgba(0,0,0,0.7)]">
@@ -223,8 +224,8 @@ export default async function ProductsPage() {
                     ["Finish", w.finish],
                     ["Texture", w.texture],
                     ["Pattern", w.pattern],
-                    ["Width", "8mm flat"],
-                  ].map(([k, v]) => (
+                    ["Width", w.width],
+                  ].filter(([, v]) => v).map(([k, v]) => (
                     <div key={k}>
                       <dt className="text-[11px] uppercase tracking-[0.2em] text-ink/50">{k}</dt>
                       <dd className="mt-1 font-medium text-ink">{v}</dd>
@@ -234,7 +235,7 @@ export default async function ProductsPage() {
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-8">
                   <p className="flex items-center gap-2 text-sm tracking-wide text-ink/55">
                     <span aria-hidden className="size-4 rounded-full" style={{ background: w.hex }} />
-                    UV · Waterproof · HDPE
+                    {w.tags}
                   </p>
                   <Link href="/contact/" className="text-sm font-semibold uppercase tracking-[0.15em] text-ink transition hover:text-brand">
                     Request Sample →
@@ -311,10 +312,10 @@ export default async function ProductsPage() {
             <div className="mt-auto border-t border-white/10 pt-6">
               <p className="flex justify-between text-[11px] uppercase tracking-[0.2em] text-white/50">
                 <span>RW Collection</span>
-                <span>{WEAVES.length} weaves</span>
+                <span>{weaves.length} weaves</span>
               </p>
               <div className="mt-3 grid grid-cols-5 gap-2">
-                {WEAVES.map((w) => (
+                {weaves.map((w) => (
                   <a key={w.code} href={`#${w.code.toLowerCase()}`} title={w.name} className="relative aspect-[2/1] overflow-hidden rounded-md ring-1 ring-white/15 transition hover:-translate-y-0.5 hover:ring-white/60">
                     <Image src={w.image} alt={w.name} fill sizes="80px" className="object-cover" />
                   </a>

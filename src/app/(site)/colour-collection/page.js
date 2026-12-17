@@ -3,7 +3,6 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import CtaBand from "@/components/CtaBand";
 import { StrandMark } from "@/components/Strands";
-import { WEAVES } from "@/data/wicker";
 import { getSiteData } from "@/lib/site-data";
 
 export const metadata = {
@@ -12,7 +11,7 @@ export const metadata = {
 };
 
 export default async function ColourCollectionPage() {
-  const { colours } = await getSiteData();
+  const { colours, weaves } = await getSiteData();
 
   return (
     <main>
@@ -93,10 +92,10 @@ export default async function ColourCollectionPage() {
             Synthetic Wicker
             <StrandMark className="h-3 w-auto" />
           </p>
-          <h2 className="mt-3 font-serif text-4xl text-ink sm:text-5xl">{WEAVES.length} Wicker Finishes</h2>
+          <h2 className="mt-3 font-serif text-4xl text-ink sm:text-5xl">{weaves.length} Wicker Finishes</h2>
         </div>
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {WEAVES.map((w, i) => (
+          {weaves.map((w, i) => (
             <li key={w.code} data-reveal style={{ "--d": `${i * 70}ms` }}>
               <Link
                 href={`/products/#${w.code.toLowerCase()}`}

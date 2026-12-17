@@ -4,21 +4,16 @@ import { useState } from "react";
 import { SendIcon, WhatsAppIcon } from "./SiteIcons";
 import { BTN_PAIR } from "@/lib/ui";
 
-const INTERESTS = [
-  { label: "5MM Acrylic & Polypropylene Rope", color: "#d8c3a0" },
-  { label: "7MM Acrylic & Polypropylene Rope", color: "#5b5b5d" },
-  { label: "Synthetic Wicker", color: "#8a6a4a" },
-  { label: "Colour Samples", strands: true },
-];
 
 const input =
   "block w-full rounded-xl border border-ink/15 bg-white px-4 py-3 outline-none transition placeholder:text-ink/35 focus:border-brand focus:ring-2 focus:ring-brand/20";
 
 /*
- * The site is a static export (no server), so the enquiry is handed to the
+ * Nothing is stored or emailed by the site itself: the enquiry is handed to the
  * visitor's email app — or WhatsApp, when a WhatsApp number is set in admin.
  */
-export default function ContactForm({ email, whatsapp }) {
+export default function ContactForm({ email, whatsapp, interests = [] }) {
+  const INTERESTS = [...interests, { label: "Colour Samples", strands: true }];
   const [picked, setPicked] = useState([]);
 
   const build = (form) => {

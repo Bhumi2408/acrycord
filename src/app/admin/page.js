@@ -16,7 +16,13 @@ export default function AdminPage() {
 
 async function Dashboard() {
   await requireAdmin();
-  const data = await readSiteData();
+  let data = null;
+  try {
+    data = await readSiteData();
+  } catch (err) {
+    // e.g. a wrong MONGODB_URI, or the database not reachable from the host
+    console.error("Admin could not load site data:", err);
+  }
 
   return (
     <>
@@ -43,7 +49,13 @@ async function Dashboard() {
       </header>
 
       <main className="mx-auto max-w-5xl px-5 py-8">
-        <AdminPanel data={data} />
+        {data ? (
+          <AdminPanel data={data} />
+        ) : (
+          <p className="rounded-2xl bg-white px-5 py-4 text-sm text-red-700 ring-1 ring-red-200">
+            Could not load the site content. If this is the live site, check that MONGODB_URI is set correctly in the hosting settings and that MongoDB Atlas allows connections from the host (Network Access).
+          </p>
+        )}
       </main>
     </>
   );

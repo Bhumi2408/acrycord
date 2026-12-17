@@ -66,13 +66,96 @@
       "id": "5mm",
       "size": "5MM",
       "name": "Acrylic & Polypropylene Rope",
-      "image": "/images/rope-5mm.jpg"
+      "image": "/images/rope-5mm.jpg",
+      "material": "100% Solution Dyed Acrylic & Polypropylene",
+      "yarn": "European",
+      "colours": ""
     },
     {
       "id": "7mm",
       "size": "7MM",
       "name": "Acrylic & Polypropylene Rope",
-      "image": "/images/rope-7mm.jpg"
+      "image": "/images/rope-7mm.jpg",
+      "material": "100% Solution Dyed Acrylic & Polypropylene",
+      "yarn": "European",
+      "colours": ""
+    }
+  ],
+  "weaves": [
+    {
+      "id": "rw-01",
+      "code": "RW-01",
+      "name": "Antique Teak Brown",
+      "hex": "#8a6a4a",
+      "summary": "Two-tone glossy, half-round flat weave, warm brown mix",
+      "finish": "Two-tone glossy",
+      "texture": "Half-round smooth",
+      "pattern": "Flat weave / warm brown mix",
+      "width": "8mm flat",
+      "tags": "UV · Waterproof · HDPE",
+      "image": "/images/wicker/rw-01-antique-teak-brown.webp",
+      "w": 508,
+      "h": 168
+    },
+    {
+      "id": "rw-02",
+      "code": "RW-02",
+      "name": "Honey Natural",
+      "hex": "#c8975a",
+      "summary": "Golden honey, smooth ribbed flat weave",
+      "finish": "Golden honey / low sheen",
+      "texture": "Smooth ribbed",
+      "pattern": "Flat weave / tight linear",
+      "width": "8mm flat",
+      "tags": "UV · Waterproof · HDPE",
+      "image": "/images/wicker/rw-02-honey-natural.webp",
+      "w": 508,
+      "h": 162
+    },
+    {
+      "id": "rw-03",
+      "code": "RW-03",
+      "name": "Vintage Driftwood",
+      "hex": "#9c8c7e",
+      "summary": "Weathered grey-brown mix, rustic wood grain texture",
+      "finish": "Weathered matte",
+      "texture": "Rustic wood grain",
+      "pattern": "Flat weave / mixed drift",
+      "width": "8mm flat",
+      "tags": "UV · Waterproof · HDPE",
+      "image": "/images/wicker/rw-03-vintage-driftwood.webp",
+      "w": 508,
+      "h": 168
+    },
+    {
+      "id": "rw-04",
+      "code": "RW-04",
+      "name": "Espresso Wenge",
+      "hex": "#4a3a30",
+      "summary": "Dark espresso brown, sleek ribbed finish",
+      "finish": "Sleek ribbed / satin",
+      "texture": "Fine ribbed",
+      "pattern": "Flat weave / uniform",
+      "width": "8mm flat",
+      "tags": "UV · Waterproof · HDPE",
+      "image": "/images/wicker/rw-04-espresso-wenge.webp",
+      "w": 508,
+      "h": 142
+    },
+    {
+      "id": "rw-05",
+      "code": "RW-05",
+      "name": "Mocha Textured",
+      "hex": "#5e4438",
+      "summary": "Deep chocolate brown, embossed textured finish",
+      "finish": "Deep chocolate / textured",
+      "texture": "Embossed textured",
+      "pattern": "Flat weave / dimensional",
+      "width": "8mm flat",
+      "tags": "UV · Waterproof · HDPE",
+      "image": "/images/wicker/rw-05-mocha-textured.webp",
+      "w": 422,
+      "h": 135
     }
   ],
   "contact": {

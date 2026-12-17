@@ -9,14 +9,14 @@ import Testimonials from "@/components/home/Testimonials";
 import { getSiteData } from "@/lib/site-data";
 
 export default async function Home() {
-  const { colours, products } = await getSiteData();
+  const { colours, products, weaves } = await getSiteData();
   return (
     <main>
       <Hero />
       <About />
       <ProductRange products={products} />
       <ColourExperience colours={colours} />
-      <WeaveExplorer />
+      <WeaveExplorer weaves={weaves} />
       <WhyChooseUs />
       <Applications />
       <Testimonials />

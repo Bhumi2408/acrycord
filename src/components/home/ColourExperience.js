@@ -15,9 +15,13 @@ const RopeChairScene = dynamic(() => import("./RopeChairScene"), { ssr: false })
  * (1672 x 921). The top ~3.67vw slides up under the Product Range wave so
  * the two sections blend. 1cqw = 16.72 design px.
  */
-export default function ColourExperience({ colours }) {
-  const [activeId, setActiveId] = useState(colours?.[0]?.id);
-  if (!colours?.length) return null;
+// The design has room for two rows of five; the full range is on /colour-collection.
+const HOME_LIMIT = 10;
+
+export default function ColourExperience({ colours: all }) {
+  const colours = (all ?? []).slice(0, HOME_LIMIT);
+  const [activeId, setActiveId] = useState(colours[0]?.id);
+  if (!colours.length) return null;
   const active = colours.find((c) => c.id === activeId) ?? colours[0];
 
   return (
@@ -127,7 +131,10 @@ export default function ColourExperience({ colours }) {
             href={`/colour-collection#${active.code}`}
             className="btn btn-primary px-6 py-3 lg:h-[2.9cqw] lg:px-[1.8cqw] lg:py-0 lg:text-[1.02cqw]"
           >
-            View <span className="hidden sm:inline">This </span>Colour<span className="hidden sm:inline"> in Detail</span> <ArrowRight className="size-4 lg:size-[1.1cqw]" />
+            <span>
+              View <span className="hidden sm:inline">This </span>Colour<span className="hidden sm:inline"> in Detail</span>
+            </span>
+            <ArrowRight className="size-4 lg:size-[1.1cqw]" />
           </Link>
           <Link
             href="/contact"

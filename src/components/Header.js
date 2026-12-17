@@ -6,24 +6,24 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, ChevronDown } from "./Icons";
 
-export const NAV = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
-  {
-    label: "Products",
-    href: "/products",
-    children: [
-      { label: "5MM Acrylic & Polypropylene Rope", href: "/products#5mm" },
-      { label: "7MM Acrylic & Polypropylene Rope", href: "/products#7mm" },
-      { label: "Synthetic Wicker", href: "/products#wicker" },
-    ],
-  },
-  { label: "Applications", href: "/applications" },
-  { label: "Colour Collection", href: "/colour-collection" },
-  { label: "Contact", href: "/contact" },
-];
+/** Main menu; the Products dropdown lists whatever products exist in /admin. */
+function buildNav(productLinks) {
+  return [
+    { label: "Home", href: "/" },
+    { label: "About Us", href: "/about" },
+    {
+      label: "Products",
+      href: "/products",
+      children: productLinks?.length ? productLinks : undefined,
+    },
+    { label: "Applications", href: "/applications" },
+    { label: "Colour Collection", href: "/colour-collection" },
+    { label: "Contact", href: "/contact" },
+  ];
+}
 
-export default function Header() {
+export default function Header({ productLinks }) {
+  const NAV = buildNav(productLinks);
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);

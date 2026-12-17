@@ -1,34 +1,30 @@
-import { PHASE_PRODUCTION_BUILD } from "next/constants.js";
-
 /*
- * `npm run build` produces a static site in /out for normal (cPanel) hosting.
- * The admin panel needs a server, so it only exists under `npm run dev`:
- * its route files end in .dev.js and are left out of the export build.
+ * Runs as a normal Next.js server app (next start on the VPS, behind nginx),
+ * so the admin panel at /admin works on the live site. See DEPLOY.md.
  */
-export default function config(phase) {
-  const exporting = phase === PHASE_PRODUCTION_BUILD;
 
-  /** @type {import('next').NextConfig} */
-  return {
-    ...(exporting && { output: "export" }),
-    trailingSlash: true,
-    images: { unoptimized: true },
-    pageExtensions: exporting ? ["js", "jsx"] : ["dev.js", "js", "jsx"],
-    experimental: {
-      agentFeedback: true,
-      // static export can't use Cache Components (PPR); keep "use cache" working
-      ...(exporting && { useCache: true }),
-      // admin product image uploads (4 MB max + form overhead)
-      serverActions: { bodySizeLimit: "5mb" },
-    },
-    ...(!exporting && { cacheComponents: true, partialPrefetching: true }),
-    turbopack: {
-      rules: {
-        "*.css": {
-          loaders: ["@tailwindcss/turbopack"],
-          as: "*.css",
-        },
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  trailingSlash: true,
+  // all site images are already optimised WebP files
+  images: { unoptimized: true },
+  cacheComponents: true,
+  partialPrefetching: true,
+  // public pages read data/site.json from disk; make sure it ships with the server code
+  outputFileTracingIncludes: { "/**": ["./data/site.json"] },
+  experimental: {
+    agentFeedback: true,
+    // admin image uploads (4 MB max + form overhead)
+    serverActions: { bodySizeLimit: "5mb" },
+  },
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
       },
     },
-  };
-}
+  },
+};
+
+export default nextConfig;

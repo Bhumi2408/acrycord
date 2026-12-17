@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { WEAVES, WICKER } from "@/data/wicker";
+import { WICKER } from "@/data/wicker";
 import { ArrowRight } from "./Icons";
 import { StrandMark } from "./Strands";
 
@@ -66,9 +66,15 @@ function Magnifier({ weave }) {
   );
 }
 
-export default function WeaveExplorer({ id = "wicker" }) {
+// Two rows of five on desktop; the full range lives on the Products page.
+const LIMIT = 10;
+
+export default function WeaveExplorer({ id = "wicker", weaves: all }) {
+  const weaves = (all ?? []).slice(0, LIMIT);
+  const more = (all?.length ?? 0) - weaves.length;
   const [index, setIndex] = useState(0);
-  const w = WEAVES[index];
+  if (!weaves?.length) return null;
+  const w = weaves[Math.min(index, weaves.length - 1)];
 
   return (
     <section
@@ -110,7 +116,7 @@ export default function WeaveExplorer({ id = "wicker" }) {
           <div className="flex gap-2">
             <span className="rounded-full bg-ink px-3 py-1 text-xs font-bold tracking-wider text-white">{w.code}</span>
             <span className="rounded-full border border-ink/15 px-3 py-1 text-xs tracking-wider text-ink/60">
-              0{index + 1} / 0{WEAVES.length}
+              {String(index + 1).padStart(2, "0")} / {String(weaves.length).padStart(2, "0")}
             </span>
           </div>
           <Magnifier weave={w} />
@@ -136,8 +142,8 @@ export default function WeaveExplorer({ id = "wicker" }) {
               ["Finish", w.finish],
               ["Texture", w.texture],
               ["Pattern", w.pattern],
-              ["Width", "8mm flat"],
-            ].map(([k, v]) => (
+              ["Width", w.width],
+            ].filter(([, v]) => v).map(([k, v]) => (
               <div key={k}>
                 <dt className="text-[11px] uppercase tracking-[0.2em] text-ink/50">{k}</dt>
                 <dd className="mt-1 font-medium text-ink">{v}</dd>
@@ -145,7 +151,7 @@ export default function WeaveExplorer({ id = "wicker" }) {
             ))}
           </dl>
           <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-8">
-            <p className="text-sm tracking-wide text-ink/55">UV · Waterproof · HDPE</p>
+            <p className="text-sm tracking-wide text-ink/55">{w.tags}</p>
             <Link href="/products/#wicker" className="btn btn-primary px-5 py-2.5 text-sm">
               View Catalogue <ArrowRight className="size-4" />
             </Link>
@@ -153,11 +159,16 @@ export default function WeaveExplorer({ id = "wicker" }) {
         </div>
       </div>
 
-      <ul role="tablist" aria-label="Wicker weaves" className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        {WEAVES.map((v, k) => {
+      {/* phones: one scrolling row · md+: up to two rows of five */}
+      <ul
+        role="tablist"
+        aria-label="Wicker weaves"
+        className="-mx-5 mt-5 flex snap-x gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:px-8 md:mx-0 md:grid md:grid-cols-5 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden"
+      >
+        {weaves.map((v, k) => {
           const on = k === index;
           return (
-            <li key={v.code}>
+            <li key={v.code} className="w-56 shrink-0 snap-start md:w-auto">
               <button
                 type="button"
                 role="tab"
@@ -185,6 +196,13 @@ export default function WeaveExplorer({ id = "wicker" }) {
           );
         })}
       </ul>
+      {more > 0 && (
+        <div className="mt-5 text-center md:text-right">
+          <Link href="/products/#wicker" className="text-sm font-semibold uppercase tracking-[0.15em] text-ink transition hover:text-brand">
+            View all {all.length} weaves →
+          </Link>
+        </div>
+      )}
     </section>
   );
 }

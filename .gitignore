@@ -42,3 +42,9 @@ next-env.d.ts
 
 # original PNG artwork (site uses the .webp versions in /public)
 /_original-images/
+
+# example env file is safe to commit
+!.env.example
+
+# admin photo uploads in local development (UPLOAD_DIR=uploads)
+/uploads/

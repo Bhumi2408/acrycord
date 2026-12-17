@@ -12,7 +12,11 @@ export const metadata = {
 const tel = (v) => v.replace(/[^\d+]/g, "");
 
 export default async function ContactPage() {
-  const { contact } = await getSiteData();
+  const { contact, products, colours, weaves } = await getSiteData();
+  const interests = [
+    ...products.map((p, i) => ({ label: `${p.size} ${p.name}`, color: colours[i * 3]?.hex ?? "#d8c3a0" })),
+    ...(weaves.length ? [{ label: "Synthetic Wicker", color: weaves[0].hex }] : []),
+  ];
 
   const cards = [
     contact.address && {
@@ -73,7 +77,7 @@ export default async function ContactPage() {
               Tell Us What You <em className="text-brand">Need</em>
             </h2>
             <div className="mt-8">
-              <ContactForm email={contact.email} whatsapp={contact.whatsapp} />
+              <ContactForm email={contact.email} whatsapp={contact.whatsapp} interests={interests} />
             </div>
           </div>
 
